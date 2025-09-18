@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practice 3 – Password Check</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Password Check</h1>
+    <p>Enter the same password twice. Needs 8+ characters.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <label for="p1">Password</label>
+      <input type="password" id="p1">
+      <label for="p2">Re-enter Password</label>
+      <input type="password" id="p2">
+      <button id="checkBtn">Verify</button>
+      <p id="msg"></p>
+    </section>
+  </main>
+
+  <script>
+    // elements
+    const p1 = document.getElementById('p1');
+    const p2 = document.getElementById('p2');
+    const btn = document.getElementById('checkBtn');
+    const msg = document.getElementById('msg');
+
+    // check rules
+    btn.addEventListener('click', () => {
+      const a = p1.value;
+      const b = p2.value;
+
+      if (a.length < 8 || b.length < 8) {
+        alert('Password must be at least 8 characters.');
+        msg.textContent = 'Too short.';
+        msg.style.color = 'red';
+        return;
+      }
+      if (a !== b) {
+        alert('Passwords do not match.');
+        msg.textContent = 'No match.';
+        msg.style.color = 'red';
+        return;
+      }
+      alert('Passwords match!');
+      msg.textContent = 'Match.';
+      msg.style.color = 'green';
+    });
+  </script>
+</body>
+</html>
+
